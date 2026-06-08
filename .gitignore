@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+dist/
+*.exe
+*.spec
+*.png
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE / Agent directories
+.claude/
+.gemini/
+
+# Sensitive data / Lovoo credentials / Proxies
+lovoo_bot/data/*.txt
+lovoo_bot/data/scraper_session.json
+lovoo_bot/data/account_states.json
+lovoo_bot/data/user_ids.json
+lovoo_bot/data/sent_messages.json
+lovoo_bot/data/sessions/
+lovoo_bot/logs/
+web_Otamasyon/bilgiler.txt

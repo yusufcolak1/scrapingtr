@@ -1,0 +1,22 @@
+{
+  "filters": {
+    "min_age": 18,
+    "max_age": 99,
+    "max_distance": 50000,
+    "last_active": "hepsi",
+    "require_photo": false,
+    "max_ids": 100,
+    "headless": true,
+    "location": "Berlin (Berlin, Germany)",
+    "interested_men": true,
+    "interested_women": false,
+    "interested_nonbinary": false,
+    "use_cdp": false
+  },
+  "message": {
+    "template": "Hi\nbin die anna und möchte dich gerne kennelernen\nhab dir aber von meine Bruder geschrieben\nweil ich hier kein acc habe kannst mir gern auf Lowmi. de\nschreiben \ndort ist mein nick anny\nBilder von mir kannst du dort auch sehen",
+    "wait_min": 5,
+    "wait_max": 15,
+    "limit": 6
+  }
+}
