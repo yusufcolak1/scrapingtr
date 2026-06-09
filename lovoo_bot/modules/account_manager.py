@@ -3,6 +3,7 @@ Hesap yöneticisi - Lovoo hesaplarını yükler, rotasyon ve durum takibi yapar.
 Her hesabın kendi şifresi ve isteğe bağlı 2FA (TOTP) anahtarı olabilir.
 """
 
+import sys
 import json
 import os
 import threading
@@ -17,8 +18,14 @@ except ImportError:
     _PYOTP_AVAILABLE = False
 
 
-ACCOUNTS_FILE = os.path.join(os.path.dirname(__file__), '..', 'data', 'accounts.txt')
-STATE_FILE    = os.path.join(os.path.dirname(__file__), '..', 'data', 'account_states.json')
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DATA_DIR = os.path.join(ROOT, 'data')
+ACCOUNTS_FILE = os.path.join(DATA_DIR, 'accounts.txt')
+STATE_FILE    = os.path.join(DATA_DIR, 'account_states.json')
 
 STATUS_PENDING = 'bekliyor'
 STATUS_USED    = 'kullanıldı'

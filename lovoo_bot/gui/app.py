@@ -13,7 +13,11 @@ from datetime import datetime
 from tkinter import ttk, filedialog, messagebox, scrolledtext
 
 # Modüllerin bulunması için proje kökünü ekle
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 

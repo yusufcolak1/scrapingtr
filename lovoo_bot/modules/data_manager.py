@@ -6,6 +6,7 @@ Tüm kalıcı verileri JSON formatında yönetir:
   - messages.json     → mesaj şablonları (100+ metin)
 """
 
+import sys
 import json
 import os
 import random
@@ -13,7 +14,12 @@ import threading
 from datetime import datetime
 from typing import Callable, Dict, List, Optional, Set
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DATA_DIR = os.path.join(ROOT, 'data')
 USER_IDS_JSON    = os.path.join(DATA_DIR, 'user_ids.json')
 SENT_MSG_JSON    = os.path.join(DATA_DIR, 'sent_messages.json')
 MESSAGES_JSON    = os.path.join(DATA_DIR, 'messages.json')

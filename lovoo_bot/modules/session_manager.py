@@ -23,7 +23,13 @@ try:
 except ImportError:
     _PW_AVAILABLE = False
 
-ROOT         = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys
+
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 SESSION_FILE = os.path.join(ROOT, 'data', 'scraper_session.json')
 
 LOVOO_URL        = 'https://app.lovoo.com'

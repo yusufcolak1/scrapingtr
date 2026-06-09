@@ -13,7 +13,11 @@ if os.name == 'nt':
         os.environ["PLAYWRIGHT_BROWSERS_PATH"] = os.path.join(user_profile, "AppData", "Local", "ms-playwright")
 
 # Proje kökünü Python yoluna ekle
-ROOT = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.abspath(__file__))
+
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 

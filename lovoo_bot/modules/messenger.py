@@ -20,7 +20,12 @@ from playwright.sync_api import sync_playwright, Page, TimeoutError as PWTimeout
 from modules.cleaner_bridge import CleanerBridge
 from modules.data_manager   import DataManager
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys
+
+if getattr(sys, 'frozen', False):
+    ROOT = os.path.join(os.path.dirname(sys.executable), 'lovoo_bot')
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 LOVOO_PROFILE_URL = 'https://app.lovoo.com/profile/{user_id_encoded}'
@@ -713,6 +718,16 @@ class Messenger:
             'button:has-text("Send message")',
             'button:has-text("Message")',
             'button:has-text("Nachricht")',
+            'button:has-text("Mesaj")',
+            # Genel mesaj / chat butonlari (a tag - scoped to main/content to avoid header)
+            'main a[aria-label*="chat" i]',
+            'main a[aria-label*="message" i]',
+            'main a[href*="/chat/"]',
+            'main a:has-text("Chat")',
+            'main a:has-text("Message")',
+            'main a:has-text("Mesaj")',
+            'a[aria-label*="chat" i]:not([data-testid*="nav"]):not(nav a):not(header a)',
+            'a[aria-label*="message" i]:not([data-testid*="nav"]):not(nav a):not(header a)',
             # SVG icerikli butonlar (ikon bazli) — son care
             'button[data-testid*="chat"]',
             'button[data-testid*="message"]',
@@ -815,6 +830,10 @@ class Messenger:
             'textarea[placeholder*="message" i]',
             'input[placeholder*="nachricht" i]',
             'textarea[placeholder*="nachricht" i]',
+            'input[placeholder*="mesaj" i]',
+            'textarea[placeholder*="mesaj" i]',
+            'input[placeholder*="yaz" i]',
+            'textarea[placeholder*="yaz" i]',
             # data-testid bazli
             'textarea[data-testid="chat-message-input"]',
             'input[data-testid="chat-message-input"]',
@@ -828,6 +847,9 @@ class Messenger:
             # Form bazli fallback
             'form textarea',
             'form input[type="text"]',
+            # Genel fallback
+            'textarea',
+            'input[type="text"]',
         ]
         for sel in selectors:
             try:
@@ -863,6 +885,10 @@ class Messenger:
             'button:has-text("Icebreaker senden")',
             'button:has-text("Send")',
             'button:has-text("Senden")',
+            'button:has-text("Gönder")',
+            'button:has-text("gönder" i)',
+            'button:has-text("Buz kırıcı")',
+            'button:has-text("Buz kırıcı gönder")',
             '[data-testid*="send"]',
             '[data-testid*="submit"]',
             'form button[type="submit"]:not([disabled])',
@@ -955,6 +981,31 @@ class Messenger:
             title = page.title().lower()
             if '404' in title or 'not found' in title:
                 return True
+
+            # Profil sayfasında olması gereken en az bir ana elemanın (ad veya buton) görünürlüğünü kontrol et
+            profile_selectors = [
+                '[data-testid="match-game-chat-button"]',
+                '[data-testid="send-icebreaker-button"]',
+                'button[aria-label*="Icebreaker" i]',
+                'button[aria-label*="icebreaker" i]',
+                'button[aria-label*="chat" i]',
+                '[data-testid="profile-name"]',
+                '.profile-name',
+            ]
+            
+            has_profile_element = False
+            for sel in profile_selectors:
+                try:
+                    if page.locator(sel).first.is_visible(timeout=3000):
+                        has_profile_element = True
+                        break
+                except Exception:
+                    pass
+            
+            if not has_profile_element:
+                self.log(f"Profil öğeleri bulunamadı, profil geçersiz veya yüklenemedi: {page.url}", 'error')
+                return True
+
             return False
         except Exception:
             return False
